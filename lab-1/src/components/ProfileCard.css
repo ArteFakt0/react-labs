@@ -1,0 +1,79 @@
+.profile-card {
+  width: min(100%, 28rem);
+  padding: 2rem;
+  border: 1px solid #d8dce5;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 1rem 2.5rem rgb(24 39 75 / 10%);
+}
+
+.profile-card h1 {
+  margin: 0 0 1.5rem;
+  color: #18213a;
+  font-size: 2rem;
+}
+
+.profile-card__detail {
+  margin: 0.5rem 0;
+  color: #414b63;
+}
+
+.profile-card__subtitle {
+  margin: 1.75rem 0 0.75rem;
+  color: #18213a;
+  font-size: 1.125rem;
+}
+
+.profile-card__technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-card__technologies li {
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  background: #eef0ff;
+  color: #333a8a;
+  font-size: 0.9rem;
+}
+
+.profile-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.profile-card__like-button {
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #4249b8;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.profile-card__like-button:hover {
+  background: #333a8a;
+}
+
+.profile-card__like-button:focus-visible {
+  outline: 3px solid #858af0;
+  outline-offset: 3px;
+}
+
+.profile-card__count {
+  margin: 0;
+  color: #414b63;
+}
+
+@media (max-width: 480px) {
+  .profile-card {
+    padding: 1.5rem;
+  }
+}
