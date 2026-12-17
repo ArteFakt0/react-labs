@@ -1,4 +1,4 @@
-import { createContext, use, useState } from 'react'
+import { createContext, use, useId, useState } from 'react'
 
 const TabsContext = createContext(null)
 
@@ -10,9 +10,10 @@ function useTabs(part) {
 
 export default function Tabs({ defaultValue, children }) {
   const [value, setValue] = useState(defaultValue)
+  const id = useId()
 
   return (
-    <TabsContext value={{ value, setValue }}>
+    <TabsContext value={{ value, setValue, id }}>
       <div className="tabs">{children}</div>
     </TabsContext>
   )
@@ -20,8 +21,32 @@ export default function Tabs({ defaultValue, children }) {
 
 function TabList({ children, ...props }) {
   useTabs('Tabs.List')
+
+  function handleKeyDown(event) {
+    const items = [...event.currentTarget.querySelectorAll('[role="tab"]')]
+    const index = items.indexOf(event.target)
+    if (index === -1) return
+
+    let next
+    if (event.key === 'ArrowRight') next = (index + 1) % items.length
+    else if (event.key === 'ArrowLeft')
+      next = (index - 1 + items.length) % items.length
+    else if (event.key === 'Home') next = 0
+    else if (event.key === 'End') next = items.length - 1
+    else return
+
+    event.preventDefault()
+    items[next].focus()
+    items[next].click()
+  }
+
   return (
-    <div className="tab-list" {...props}>
+    <div
+      role="tablist"
+      className="tab-list"
+      onKeyDown={handleKeyDown}
+      {...props}
+    >
       {children}
     </div>
   )
@@ -29,10 +54,15 @@ function TabList({ children, ...props }) {
 
 function Tab({ value, children }) {
   const tabs = useTabs('Tabs.Tab')
+  const isSelected = tabs.value === value
   return (
     <button
       type="button"
-      className={tabs.value === value ? 'active' : ''}
+      role="tab"
+      id={`${tabs.id}-tab-${value}`}
+      aria-selected={isSelected}
+      aria-controls={`${tabs.id}-panel-${value}`}
+      tabIndex={isSelected ? 0 : -1}
       onClick={() => tabs.setValue(value)}
     >
       {children}
@@ -42,7 +72,17 @@ function Tab({ value, children }) {
 
 function Panel({ value, children }) {
   const tabs = useTabs('Tabs.Panel')
-  return <div hidden={tabs.value !== value}>{children}</div>
+  return (
+    <div
+      role="tabpanel"
+      id={`${tabs.id}-panel-${value}`}
+      aria-labelledby={`${tabs.id}-tab-${value}`}
+      tabIndex={0}
+      hidden={tabs.value !== value}
+    >
+      {children}
+    </div>
+  )
 }
 
 Tabs.List = TabList
