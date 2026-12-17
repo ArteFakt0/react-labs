@@ -8,30 +8,27 @@
  *
  * Вимоги — у тестах tests/ShowMore.test.jsx.
  */
-import { useState } from 'react'
+import { useShowMore } from '../hooks/useShowMore.js'
 
 export default function ShowMore({ items, step, children }) {
-  const [visibleCount, setVisibleCount] = useState(step)
+  const { visibleItems, hiddenCount, showMore, collapse } = useShowMore(
+    items,
+    step,
+  )
 
-  const visibleItems = items.slice(0, visibleCount)
-  const remaining = items.length - visibleCount
-  const allShown = remaining <= 0
   const showButton = items.length > step
-
-  function handleClick() {
-    if (allShown) {
-      setVisibleCount(step)
-    } else {
-      setVisibleCount((prev) => Math.min(prev + step, items.length))
-    }
-  }
+  const allShown = hiddenCount === 0
 
   return (
     <>
       {children(visibleItems)}
       {showButton && (
-        <button type="button" onClick={handleClick}>
-          {allShown ? 'Згорнути' : `Показати ще ${Math.min(step, remaining)}`}
+        <button
+          type="button"
+          className="show-more"
+          onClick={allShown ? collapse : showMore}
+        >
+          {allShown ? 'Згорнути' : `Показати ще ${Math.min(step, hiddenCount)}`}
         </button>
       )}
     </>
